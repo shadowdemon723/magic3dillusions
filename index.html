@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Custom 3D keepsakes, practical prints, and frame-ready relief artwork from Magic 3D Illusions in Northern Kentucky and Greater Cincinnati.">
+  <title>Magic 3D Illusions | Custom 3D Keepsakes & Prints</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a10;
+      --panel: #11121b;
+      --ink: #f7f6fb;
+      --muted: #b7b6c1;
+      --line: rgba(255,255,255,.12);
+      --purple: #b889ff;
+      --blue: #39c7f5;
+      --mint: #91f0dc;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1050px, calc(100% - 40px)); margin-inline: auto; }
+    .announcement {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #0c0d15;
+      color: #d5c6e9;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .nav {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 13px; font-weight: 800; letter-spacing: .035em; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 23px; color: #d1cfda; font-size: 11px; }
+    .nav-links a:hover, .footer a:hover { color: var(--mint); }
+    .nav-cta { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; }
+    .hero {
+      max-width: 900px;
+      padding-block: 100px 86px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--mint);
+      font-size: 10px;
+      font-weight: 760;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 18px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 800px;
+      margin-block: 20px;
+      font-size: clamp(48px, 8vw, 82px);
+      font-weight: 790;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+    h1 span {
+      background: linear-gradient(95deg, #ce91ff 6%, #8d78ff 49%, #44cbea 98%);
+      background-clip: text;
+      color: transparent;
+    }
+    .hero > p { max-width: 640px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 23px; margin-top: 25px; color: #d5d2df; font-size: 11px; }
+    .hero-facts span::before { margin-right: 8px; color: var(--mint); content: "✦"; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: linear-gradient(105deg, #9141ed, #4858ed 58%, #16b8d7);
+      color: white;
+      font-size: 11px;
+      font-weight: 740;
+    }
+    .button.secondary { border-color: var(--line); background: transparent; }
+    section { scroll-margin-top: 26px; }
+    .section { padding-block: 69px; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 700px; margin-bottom: 27px; }
+    h2 { margin: 12px 0; font-size: clamp(32px, 5vw, 48px); font-weight: 760; letter-spacing: -.06em; line-height: 1.04; }
+    .section-heading > p, .intro { color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .service, .price-card, .step, .note {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(150deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    }
+    .service h3, .price-card h3 { margin-bottom: 8px; font-size: 16px; }
+    .service p, .service li, .price-card p, .price-card li { color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .service p:last-child { margin-bottom: 0; }
+    .service ul, .price-card ul { display: grid; gap: 5px; margin: 10px 0 0; padding-left: 18px; }
+    .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .price-card { min-width: 0; }
+    .price-card .size { margin-bottom: 3px; color: var(--muted); font-size: 10px; }
+    .price { margin: 12px 0; color: var(--mint); font-size: 26px; font-weight: 780; letter-spacing: -.04em; }
+    .price small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: 0; }
+    .price-card .total { color: #e8ddf8; font-size: 11px; font-weight: 680; }
+    .price-card .total strong { color: var(--mint); font-size: 15px; }
+    .price-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 13px; }
+    .note h3 { margin-bottom: 8px; font-size: 13px; }
+    .note p, .note li { color: var(--muted); font-size: 10px; line-height: 1.75; }
+    .note ul { display: grid; gap: 5px; margin: 0; padding-left: 18px; }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .step-num { color: var(--purple); font-size: 10px; font-weight: 760; letter-spacing: .12em; }
+    .step h3 { margin: 18px 0 7px; font-size: 14px; }
+    .step p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.75; }
+    .after-approval { margin-top: 13px; border-color: rgba(255,190,110,.22); background: rgba(255,190,110,.045); }
+    .after-approval h3 { margin-bottom: 7px; font-size: 12px; }
+    .after-approval p { margin: 0; color: #d0c5b6; font-size: 10px; line-height: 1.75; }
+    .quote-box {
+      max-width: 760px;
+      padding: 25px;
+      border: 1px solid rgba(184,137,255,.25);
+      border-radius: 13px;
+      background: linear-gradient(120deg, rgba(166,76,255,.09), rgba(57,199,245,.045));
+    }
+    .quote-box p { margin-bottom: 10px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .quote-box p:last-child { margin-bottom: 0; }
+    .footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .footer p { margin: 0; }
+    .footer a { color: #ded1f1; }
+    @media (max-width: 760px) {
+      .hero { padding-block: 74px 64px; }
+      .pricing { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 470px); }
+      .nav { min-height: 62px; }
+      .nav-links { gap: 10px; font-size: 10px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 8px 10px; }
+      .hero { padding-block: 58px 52px; }
+      .hero > p { font-size: 13px; }
+      .section { padding-block: 52px; }
+      .services, .price-notes, .steps { grid-template-columns: 1fr; }
+      .service, .price-card, .step, .note { padding: 17px; }
+      .step h3 { margin-top: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Custom keepsakes · Practical prints · Made with a little magic</div>
+  <header class="wrap nav">
+    <a class="brand" href="#" aria-label="Magic 3D Illusions home">MAGIC 3D ILLUSIONS</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#process">How it works</a>
+      <a class="nav-cta" href="#quote">Request a quote</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <span class="eyebrow">Northern Kentucky · Greater Cincinnati</span>
+      <h1 id="hero-title">A little magic,<br><span>made just for you.</span></h1>
+      <p>Have a photo, an idea, a sketch, or a 3D file ready to go? Magic 3D Illusions helps turn it into a personal keepsake, a useful print, or custom artwork for your home. We’ll talk through your idea, confirm the price, and get your approval before anything prints.</p>
+      <div class="hero-facts">
+        <span>Free local pickup</span>
+        <span>Tracked shipping available</span>
+        <span>No print starts before approval</span>
+      </div>
+      <div class="actions">
+        <a class="button" href="#pricing">Explore pricing</a>
+        <a class="button secondary" href="#process">See how it works</a>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">What would you like to make?</span>
+          <h2 id="services-title">Bring us the idea. We’ll help shape it.</h2>
+          <p>Some projects begin with a favorite photo. Others start with a quick sketch, a household problem, or a file you’ve already made. We’ll help you find the right next step.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <h3>Custom keepsake figures</h3>
+            <p>Turn a photo of a person or pet into a keepsake made to feel at home on a shelf, desk, or special spot. You’ll review a digital preview and request included tweaks before we print.</p>
+            <p>Hand-painting is included at standard sizes, or choose an unpainted piece to finish yourself at the same base price.</p>
+          </article>
+          <article class="service">
+            <h3>Functional & everyday prints</h3>
+            <p>Need a replacement part, a better organizer, or a practical object made to fit your space? Share a photo, measurements, and what the part needs to do. We’ll review the idea and quote it before production.</p>
+          </article>
+          <article class="service">
+            <h3>Ready 3D files</h3>
+            <p>Already have a printable file? Send the file, desired size, material or color, and any deadline. We’ll check the scale and print details, then provide a quote. Ready-file printing has no modeling fee.</p>
+            <p>Base prints start at $20; exact pricing depends on material and print time.</p>
+          </article>
+          <article class="service">
+            <h3>Frame-ready 3D artwork</h3>
+            <p>Make a favorite subject into a layered relief panel sized for a picture frame. Order the artwork on its own or ask about adding a frame. Pricing is quoted for the subject, detail, size, and frame choice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Clear starting prices</span>
+          <h2 id="pricing-title">Keepsake figure pricing</h2>
+          <p>Custom design and printing are listed separately so you can see what each part includes. Final quotes are confirmed before payment.</p>
+        </div>
+        <div class="pricing" aria-label="Keepsake figure pricing">
+          <article class="price-card">
+            <h3>Small</h3>
+            <p class="size">4″ standard</p>
+            <p class="price">$35<small>print only</small></p>
+            <p class="total"><strong>$80 total</strong> with the $45 custom design fee</p>
+            <ul>
+              <li>5″ size: add $10 per inch</li>
+              <li>Hand-painted included; unpainted / DIY at the same base tier</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <h3>Medium</h3>
+            <p class="size">6″ standard</p>
+            <p class="price">$50<small>print only</small></p>
+            <p class="total"><strong>$95 total</strong> with the $45 custom design fee</p>
+            <ul>
+              <li>7″ size: add $10 per inch</li>
+              <li>Hand-painted included; unpainted / DIY at the same base tier</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <h3>Large</h3>
+            <p class="size">8″ standard</p>
+            <p class="price">$70<small>print only</small></p>
+            <p class="total"><strong>$115 total</strong> with the $45 custom design fee</p>
+            <ul>
+              <li>9″–9.5″: +$15 per inch over 8″</li>
+              <li>9″–9.5″ painted pieces: +$20 painting surcharge</li>
+            </ul>
+          </article>
+        </div>
+        <div class="price-notes">
+          <article class="note">
+            <h3>Custom design · $45</h3>
+            <p>Includes a 3D model from your photo or idea, a digital preview render, and up to 4 tweaks. Each additional tweak is $10. The design fee is separate from the 50% print deposit.</p>
+          </article>
+          <article class="note">
+            <h3>Personal touches</h3>
+            <ul>
+              <li>Multi-subject: +$20</li>
+              <li>3D-printed gift box: Small +$15 / Medium +$25</li>
+              <li>Gift-box name or date embossing: +$5; large box not offered</li>
+            </ul>
+          </article>
+          <article class="note">
+            <h3>Other prints & delivery</h3>
+            <ul>
+              <li>Functional or ready-file prints: $20+; custom modeling adds $45</li>
+              <li>Express / rush production: +40%; schedule confirmed before payment</li>
+              <li>Free Northern Kentucky / Greater Cincinnati pickup</li>
+              <li>Tracked USPS shipping, typically about $7–$12</li>
+            </ul>
+          </article>
+          <article class="note">
+            <h3>Size & fit</h3>
+            <p>Figurines up to 9.5″, subject to the 256 × 256 × 256 mm build volume and the model’s shape and orientation. The $20 painting surcharge applies to 9″–9.5″ pieces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">From first message to finished piece</span>
+          <h2 id="process-title">A thoughtful process, one step at a time.</h2>
+          <p>You’ll know what to expect before work begins, and your written approval is required before a custom piece goes to the printer.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Tell us about it</h3>
+            <p>Share your photo, sketch, file, dimensions, finish, and any deadline that matters.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Review the quote</h3>
+            <p>We confirm the design, price, and timing with you. Typical replies take 3–5 days; hand-painted keepsakes take 5–7 days.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Preview & approve</h3>
+            <p>For custom designs, review the digital preview and request up to 4 included tweaks. We need written approval before printing.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">04</span>
+            <h3>Finish & deliver</h3>
+            <p>We complete your approved print, share a final photo, and arrange free local pickup or tracked shipping.</p>
+          </article>
+        </div>
+        <aside class="note after-approval">
+          <h3>Changes after “Approved to print”</h3>
+          <p>After written approval or once a print is underway, a minor change, re-slice, or color swap is $15. A model, pose, or size change is $35 plus 50% of the new print cost. A brand-new subject is $45. Materials and time already used are non-refundable; any change fee is confirmed with you before reworking the file.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="quote" aria-labelledby="quote-title">
+      <div class="wrap">
+        <div class="quote-box">
+          <span class="eyebrow">Let’s make something meaningful</span>
+          <h2 id="quote-title">Where does your idea begin?</h2>
+          <p>Tell us what you have in mind, what it should do, or who you’d like to remember. Include the size you’re considering and whether you have a photo, sketch, or ready 3D file.</p>
+          <p>We’ll confirm the quote and next steps before payment. Nothing prints until you approve the design in writing.</p>
+          <a class="button secondary" href="#pricing">Review pricing and options</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Magic 3D Illusions · A little magic, made one layer at a time.</p>
+      <a href="#services">Back to services ↑</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
