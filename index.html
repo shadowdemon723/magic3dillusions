@@ -161,7 +161,7 @@
       font-size: 12px;
     }
     .form-field textarea { min-height: 125px; resize: vertical; line-height: 1.6; }
-    .form-field input::placeholder, .form-field textarea::placeholder { color: #85838f; }
+    .form-field input[type="file"] { padding: 8px; color: var(--muted); } .form-field input[type="file"]::file-selector-button { margin-right: 10px; padding: 7px 10px; border: 1px solid rgba(184,137,255,.35); border-radius: 6px; background: rgba(166,76,255,.13); color: var(--ink); font: inherit; cursor: pointer; } .form-field input::placeholder, .form-field textarea::placeholder { color: #85838f; }
     .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
       outline: 2px solid rgba(57,199,245,.72);
       outline-offset: 2px;
@@ -401,10 +401,10 @@
               </div>
               <div class="form-field full">
                 <label for="project-details">Tell us about your idea *</label>
-                <textarea id="project-details" name="details" maxlength="2000" placeholder="Describe what you’d like printed, colors or finish, quantity, and whether you have a photo, sketch, or 3D file." required></textarea>
+                <textarea id="project-details" name="details" maxlength="2000" placeholder="Describe what you’d like printed, colors or finish, quantity, and whether you have a photo, sketch, or 3D file." required></textarea><label for="project-files">Add reference images or 3D files (optional)</label><input id="project-files" name="files" type="file" accept="image/*,.pdf,.stl,.obj,.3mf,.step,.stp" multiple aria-describedby="project-files-help"><p class="form-note" id="project-files-help">Choose photos, sketches, PDFs, or common 3D model files. Files stay on your device; add them to the email draft after it opens.</p><p class="form-note" id="project-files-status" role="status" aria-live="polite">No files selected.</p>
               </div>
             </div>
-            <p class="form-note">Selecting “Prepare request” opens your email app with these details filled in. Review the message, attach any reference photos or files, and press Send. No NSFW prints. No payment is due with a quote request; production starts only after final approval and the required 50% print deposit.</p>
+            <p class="form-note">Selecting “Prepare request” opens your email app with these details filled in. Selected files are not attached automatically; add them to the email draft, review the message, and press Send. No NSFW prints. No payment is due with a quote request; production starts only after final approval and the required 50% print deposit.</p>
             <button class="button" type="submit">Prepare request</button>
             <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -421,11 +421,11 @@
   </footer>
   <script>
     document.getElementById("year").textContent = String(new Date().getFullYear());
-    const quoteForm = document.getElementById("quote-form");
+    const quoteForm = document.getElementById("quote-form"); const projectFiles = document.getElementById("project-files"); projectFiles.addEventListener("change", () => { const files = Array.from(projectFiles.files); document.getElementById("project-files-status").textContent = files.length ? "Selected " + files.length + " file" + (files.length === 1 ? "" : "s") + ": " + files.map((file) => file.name).join(", ") : "No files selected."; });
     quoteForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const request = new FormData(quoteForm);
-      const name = String(request.get("name")).trim();
+      const files = Array.from(projectFiles.files); const name = String(request.get("name")).trim();
       const body = [
         `Name: ${name}`,
         `Email: ${String(request.get("email")).trim()}`,
@@ -435,9 +435,9 @@
         `Desired deadline: ${request.get("deadline") || "Not specified"}`,
         "",
         "Project idea:",
-        String(request.get("details")).trim()
+        String(request.get("details")).trim(), "", "Reference files selected (attach these to the email):", files.length ? files.map((file) => "- " + file.name).join(", ") : "None"
       ].join("\n");
-      document.getElementById("form-status").textContent = "Your email app should open with the request ready. Review it, attach any reference files, and press Send.";
+      document.getElementById("form-status").textContent = "Your email app should open with the request ready. Selected files are not attached automatically; add them to the email draft before sending.";
       const subject = `Magic 3D Illusions quote request from ${name}`;
       window.location.href = `mailto:squbba07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
