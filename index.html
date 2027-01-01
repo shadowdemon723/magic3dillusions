@@ -144,6 +144,30 @@
     }
     .quote-box p { margin-bottom: 10px; color: var(--muted); font-size: 12px; line-height: 1.8; }
     .quote-box p:last-child { margin-bottom: 0; }
+    .quote-form { display: grid; gap: 16px; margin-top: 23px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-field { display: grid; min-width: 0; gap: 7px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { color: #e8e4ef; font-size: 11px; font-weight: 650; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(9,10,16,.76);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+    }
+    .form-field textarea { min-height: 125px; resize: vertical; line-height: 1.6; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: #85838f; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      outline: 2px solid rgba(57,199,245,.72);
+      outline-offset: 2px;
+    }
+    .form-note { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.75; }
+    .quote-form .button { justify-self: start; cursor: pointer; font-family: inherit; }
     .footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     .footer p { margin: 0; }
@@ -163,6 +187,8 @@
       .hero > p { font-size: 13px; }
       .section { padding-block: 52px; }
       .services, .price-notes, .steps { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field.full { grid-column: auto; }
       .service, .price-card, .step, .note { padding: 17px; }
       .step h3 { margin-top: 13px; }
     }
@@ -339,9 +365,49 @@
         <div class="quote-box">
           <span class="eyebrow">Let’s make something meaningful</span>
           <h2 id="quote-title">Where does your idea begin?</h2>
-          <p>Tell us what you have in mind, what it should do, or who you’d like to remember. Include the size you’re considering and whether you have a photo, sketch, or ready 3D file.</p>
-          <p>We’ll confirm the quote and next steps before payment. Nothing prints until you approve the design in writing.</p>
-          <a class="button secondary" href="#pricing">Review pricing and options</a>
+          <p>Share a few details about your project and we’ll follow up with a quote and next steps.</p>
+          <form class="quote-form" id="quote-form" action="mailto:squbba07@gmail.com" method="post" enctype="text/plain">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="customer-name">Your name *</label>
+                <input id="customer-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="form-field">
+                <label for="customer-email">Email address *</label>
+                <input id="customer-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="form-field">
+                <label for="customer-phone">Phone (optional)</label>
+                <input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+              </div>
+              <div class="form-field">
+                <label for="project-type">What are you looking for? *</label>
+                <select id="project-type" name="projectType" required>
+                  <option value="" selected disabled>Choose a project type</option>
+                  <option>Custom keepsake figure</option>
+                  <option>Functional or everyday print</option>
+                  <option>Ready 3D file print</option>
+                  <option>Frame-ready 3D artwork</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="project-size">Approximate size or dimensions</label>
+                <input id="project-size" name="size" type="text" maxlength="100" placeholder="For example, 4 inches or 120 × 80 mm">
+              </div>
+              <div class="form-field">
+                <label for="project-deadline">Desired deadline (optional)</label>
+                <input id="project-deadline" name="deadline" type="date">
+              </div>
+              <div class="form-field full">
+                <label for="project-details">Tell us about your idea *</label>
+                <textarea id="project-details" name="details" maxlength="2000" placeholder="Describe what you’d like printed, colors or finish, quantity, and whether you have a photo, sketch, or 3D file." required></textarea>
+              </div>
+            </div>
+            <p class="form-note">Selecting “Prepare request” opens your email app with these details filled in. Review the message, attach any reference photos or files, and press Send. No NSFW prints. No payment is due with a quote request; production starts only after final approval and the required 50% print deposit.</p>
+            <button class="button" type="submit">Prepare request</button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -355,6 +421,26 @@
   </footer>
   <script>
     document.getElementById("year").textContent = String(new Date().getFullYear());
+    const quoteForm = document.getElementById("quote-form");
+    quoteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const request = new FormData(quoteForm);
+      const name = String(request.get("name")).trim();
+      const body = [
+        `Name: ${name}`,
+        `Email: ${String(request.get("email")).trim()}`,
+        `Phone: ${String(request.get("phone")).trim() || "Not provided"}`,
+        `Project type: ${request.get("projectType")}`,
+        `Approximate size or dimensions: ${String(request.get("size")).trim() || "Not specified"}`,
+        `Desired deadline: ${request.get("deadline") || "Not specified"}`,
+        "",
+        "Project idea:",
+        String(request.get("details")).trim()
+      ].join("\n");
+      document.getElementById("form-status").textContent = "Your email app should open with the request ready. Review it, attach any reference files, and press Send.";
+      const subject = `Magic 3D Illusions quote request from ${name}`;
+      window.location.href = `mailto:squbba07@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
   </script>
 </body>
 </html>
